@@ -625,6 +625,10 @@ footer p {
     padding: 16px 20px;
   }
 
+  .nav-right {
+    gap: 8px;
+  }
+
   nav a {
     margin-left: 12px;
     font-size: 14px;
