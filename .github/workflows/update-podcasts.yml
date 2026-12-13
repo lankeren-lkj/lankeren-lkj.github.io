@@ -1,0 +1,39 @@
+name: Update podcasts
+
+# 每天检查一次 YouTube，有新的长视频就加到 podcasts.html
+on:
+  schedule:
+    - cron: "17 21 * * *" # 21:17 UTC：米兰冬令时 22:17，夏令时 23:17
+  workflow_dispatch: # 在 Actions 页面可以手动运行
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: update-podcasts
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check YouTube
+        run: python3 .github/scripts/update_podcasts.py
+
+      - name: Commit and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- podcasts.html; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add new podcast episode" -- podcasts.html
+          git push
+          # 自动任务的提交不一定会触发网站发布，这里主动请求一次
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
