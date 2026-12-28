@@ -1,0 +1,4 @@
+<figure class="{{ include.class | default: 'project-image' }}">
+  <img src="/images/{{ include.src }}" alt="{{ include.alt | default: include.caption }}" loading="lazy">
+  <figcaption class="image-caption">{{ include.caption }}</figcaption>
+</figure>

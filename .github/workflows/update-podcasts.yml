@@ -1,6 +1,6 @@
 name: Update podcasts
 
-# 每天检查一次 YouTube，有新的长视频就加到 podcasts.html
+# 每天检查一次 YouTube，有新的长视频就加到 _data/podcasts.json，中英文播客页随之更新
 on:
   schedule:
     - cron: "17 21 * * *" # 21:17 UTC：米兰冬令时 22:17，夏令时 23:17
@@ -27,13 +27,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if git diff --quiet -- podcasts.html; then
+          if git diff --quiet -- _data/podcasts.json; then
             echo "Nothing to publish."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Add new podcast episode" -- podcasts.html
+          git commit -m "Add new podcast episode" -- _data/podcasts.json
           git push
           # 自动任务的提交不一定会触发网站发布，这里主动请求一次
           gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

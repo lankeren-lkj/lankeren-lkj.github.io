@@ -1,0 +1,22 @@
+{%- if page.lang == "zh" -%}{%- assign home = "/zh/" -%}{%- else -%}{%- assign home = "/" -%}{%- endif -%}
+<header>
+  <a class="logo" href="{{ home }}">
+    <img src="/images/Kejun%20li.png" alt="{% if page.lang == 'zh' %}李柯君{% else %}Studio Kejun Li{% endif %}">
+  </a>
+
+  <nav class="nav-right">
+    <a href="{{ home }}about.html">{% if page.lang == "zh" %}关于{% else %}About{% endif %}</a>
+    <a href="{{ home }}podcasts.html">{% if page.lang == "zh" %}播客{% else %}Podcasts{% endif %}</a>
+    <a class="social-link" href="https://www.instagram.com/kejunli_/" target="_blank" rel="noopener" aria-label="Instagram">
+      <img src="/images/instagram.png" alt="">
+    </a>
+    <a class="social-link" href="https://www.xiaohongshu.com/user/profile/685ad5d2000000001b01a310" target="_blank" rel="noopener" aria-label="小红书">
+      <img src="/images/xiaohongshu.png" alt="">
+    </a>
+    {%- if page.lang == "zh" %}
+    <a class="lang-switch" href="/{{ include.file }}" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
+    {%- else %}
+    <a class="lang-switch" href="/zh/{{ include.file }}" lang="zh-Hans" hreflang="zh-Hans" aria-label="切换到中文">中文</a>
+    {%- endif %}
+  </nav>
+</header>

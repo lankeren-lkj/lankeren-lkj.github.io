@@ -1,0 +1,43 @@
+{%- comment -%} 播客列表：内容来自 _data/podcasts.json，中英文页面共用。没有中文时显示英文。 {%- endcomment -%}
+{%- for ep in site.data.podcasts -%}
+{%- assign title = ep.title[page.lang] | default: ep.title.en | escape -%}
+{%- assign text = ep.text[page.lang] | default: ep.text.en -%}
+{%- capture no -%}{%- if ep.no < 10 -%}0{%- endif -%}{{ ep.no }}{%- endcapture -%}
+{%- if page.lang == "zh" -%}
+  {%- assign label = "播客" -%}
+  {%- assign day = ep.date | date: "%Y年%-m月%-d日" -%}
+{%- else -%}
+  {%- assign label = "Podcast" -%}
+  {%- assign d = ep.date | date: "%-d" -%}
+  {%- case d -%}
+    {%- when "1", "21", "31" -%}{%- assign suffix = "st" -%}
+    {%- when "2", "22" -%}{%- assign suffix = "nd" -%}
+    {%- when "3", "23" -%}{%- assign suffix = "rd" -%}
+    {%- else -%}{%- assign suffix = "th" -%}
+  {%- endcase -%}
+  {%- assign month = ep.date | date: "%B, %Y" -%}
+  {%- capture day -%}{{ d }}{{ suffix }} {{ month }}{%- endcapture -%}
+{%- endif %}
+
+<details class="episode"{% if forloop.first %} open{% endif %}>
+  <summary>
+    <h2 class="episode-title">{{ label }} {{ no }} — {{ title }}</h2>
+    <time class="episode-date" datetime="{{ ep.date }}">{{ day }}</time>
+  </summary>
+  <div class="episode-content">
+    {%- for p in text %}
+    <p>{{ p | escape }}</p>
+    {%- endfor %}
+    <div class="project-video">
+      <iframe
+        src="https://www.youtube.com/embed/{{ ep.id }}?enablejsapi=1"
+        title="{{ title }}"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
+    <p>***</p>
+  </div>
+</details>
+{%- endfor %}

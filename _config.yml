@@ -1,0 +1,13 @@
+# GitHub Pages 会自动用 Jekyll 生成网站，不需要手动编译
+title: Studio Kejun Li
+url: https://www.studiokejunli.com
+
+defaults:
+  - scope: { path: "" }
+    values: { layout: default, lang: en }
+  - scope: { path: "projects" }
+    values: { layout: project }
+  - scope: { path: "zh" }
+    values: { layout: default, lang: zh }
+  - scope: { path: "zh/projects" }
+    values: { layout: project, lang: zh }
