@@ -7,6 +7,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Compose your own pattern with Cadenza, the hexagonal porcelain tile by Kejun Li for De Marchi Verona: place, turn and glaze it online.">
 <link rel="canonical" href="https://www.studiokejunli.com/cadenza/">
+<link rel="alternate" hreflang="en" href="https://www.studiokejunli.com/cadenza/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.studiokejunli.com/zh/cadenza/">
+<link rel="alternate" hreflang="x-default" href="https://www.studiokejunli.com/cadenza/">
 <link rel="icon" href="/images/kejunlilogo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -21,6 +24,8 @@ body{margin:0;background:var(--wall);color:var(--ink);font:400 15px/1.45 Manrope
 header{grid-area:head;padding:24px 0 0 28px}
 h1{font:500 30px/1.05 "Space Grotesk",sans-serif;letter-spacing:-.03em;margin:0}
 header p{margin:6px 0 0;color:var(--soft);font-size:14px}
+.lang{color:var(--ink);font-weight:600;font-size:13px;text-decoration:none;display:inline-block;padding:8px;margin:-8px 0 -8px 4px}
+.lang:hover{text-decoration:underline;text-underline-offset:4px}.lang:focus-visible{outline:2px solid var(--ink);border-radius:4px}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 button:focus-visible,canvas:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 #board:focus-visible{outline-offset:-4px}
@@ -69,6 +74,7 @@ main{grid-area:board;position:relative}
  body{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr);grid-template-areas:"head" "tiles" "board" "glaze"}
  header{padding:14px 0 0 16px}
  h1{font-size:24px}header p{font-size:13px;margin-top:2px}
+ .lang{position:fixed;top:52px;right:8px;margin:0;padding:12px;z-index:1}
  .tiles{flex-direction:row;justify-content:center;gap:28px;padding:14px 16px 4px}
  .tile{display:block}
  .tile .pic{width:clamp(96px,16vh,132px)}
@@ -85,7 +91,7 @@ main{grid-area:board;position:relative}
 </style>
 </head>
 <body class="blank">
-<header><h1>Cadenza</h1><p>Kejun Li for De Marchi Verona</p></header>
+<header><h1>Cadenza</h1><p>Kejun Li for De Marchi Verona <a class="lang" href="/zh/cadenza/" lang="zh-Hans" hreflang="zh-Hans" aria-label="切换到中文">中文</a></p></header>
 
 <section class="tiles" aria-label="Tile">
  <button class="tile" id="t0" aria-pressed="true" aria-label="Cadenza tile"><span class="pic"><canvas></canvas><svg viewBox="-300 -262 600 524" aria-hidden="true"><polygon points="296,0 148,256 -148,256 -296,0 -148,-256 148,-256"/></svg></span></button>
